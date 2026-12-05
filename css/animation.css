@@ -29,15 +29,15 @@
 }
 
 .fadeIn {
-  animation: fadeIn 1.2s steps(3, end) both;
+  animation: fadeIn 0.8s cubic-bezier(0.25, 0.1, 0.25, 1) both;
 }
 
 .fadeInDown {
-  animation: fadeInDown 0.7s steps(3, end) both;
+  animation: fadeInDown 0.7s cubic-bezier(0.25, 0.1, 0.25, 1) both;
 }
 
 .fadeInUp {
-  animation: fadeInUp 0.8s steps(3, end) both;
+  animation: fadeInUp 0.8s cubic-bezier(0.25, 0.1, 0.25, 1) both;
 }
 
 /* Las tarjetas del catálogo aparecen una tras otra */
@@ -45,7 +45,7 @@
 .fadeInUp:nth-child(3) { animation-delay: 0.3s; }
 
 .popIn {
-  animation: popIn 0.6s steps(3, end) both;
+  animation: popIn 0.6s cubic-bezier(0.25, 0.1, 0.25, 1) both;
 }
 
 /* Respeta a quienes prefieren menos movimiento */
