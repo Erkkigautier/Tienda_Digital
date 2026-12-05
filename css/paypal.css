@@ -1,6 +1,6 @@
 /*
  * paypal.css — UrbanShop
- * Pantallas de resultado del pago, con el tema "Lo-Fi zine" de styles.css:
+ * Pantallas de resultado del pago, con el tema "Galería monocroma" de styles.css:
  *   .container-paypal → confirmation.html (compra exitosa)
  *   .container-error  → Error.html (compra fallida)
  */
@@ -11,76 +11,102 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 22px;
+  gap: 24px;
   min-height: 100vh;
-  padding: 32px 16px;
+  padding: 48px 16px;
   text-align: center;
 }
 
-/* el icono va en un recorte de papel cuadrado, torcido */
+/* ícono en un círculo: negro si salió bien, gris claro si falló */
 .container-paypal figure,
 .container-error figure {
   display: grid;
   place-items: center;
-  width: 128px;
-  height: 128px;
-  border: 2px solid var(--ink, #141414);
-  animation: popIn 0.6s steps(3, end) both;
+  width: 96px;
+  height: 96px;
+  margin: 0;
+  border-radius: 50%;
+  animation: popIn 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) both;
 }
 
 .container-paypal figure {
-  background: var(--sheet, #fff);
-  rotate: -4deg; /* "rotate" suelto: la animación popIn usa transform */
+  background: var(--black, #000);
 }
 
 .container-error figure {
-  background: var(--riso-pink, #ff006e);
-  rotate: 4deg;
+  background: var(--mist, #f5f5f5);
+  border: 1px solid var(--concrete, #e5e5e5);
 }
 
 .container-paypal img,
 .container-error img {
-  width: 64px;
-  height: 64px;
+  width: 44px;
+  height: 44px;
   background: none; /* sin el bloque gris de styles.css */
+}
+
+/* el check se invierte a blanco sobre el círculo negro */
+.container-paypal img {
+  filter: brightness(0) invert(1);
+}
+
+.container-error img {
+  filter: brightness(0);
 }
 
 .container-paypal h1,
 .container-error h1 {
-  max-width: 520px;
-  font-size: clamp(1.6rem, 5vw, 2.4rem);
-  text-shadow: var(--misregister-sm, none);
-  animation: fadeInUp 0.6s 0.2s steps(3, end) both;
+  max-width: 560px;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 500;
+  color: var(--black, #000);
+  animation: fadeInUp 0.5s 0.15s cubic-bezier(0.25, 0.1, 0.25, 1) both;
 }
-
-.container-paypal h1 { color: var(--ink, #141414); }
-.container-error h1  { color: var(--danger, #c4002f); }
 
 .container-paypal small,
 .container-error small {
-  font-family: var(--font-mono, monospace);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
   font-size: 1rem;
-  color: var(--muted, #4a4536);
-  animation: fadeIn 0.6s 0.4s steps(3, end) both;
+  color: var(--steel, #707072);
+  animation: fadeIn 0.5s 0.3s ease both;
 }
 
+/* enlaces como píldoras: el primero negro, el segundo con borde */
 .container-paypal small a,
 .container-error small a {
   display: inline-block;
-  margin-right: 4px;
-  padding: 8px 20px;
-  border: 2px solid var(--ink, #141414);
-  background: var(--ink, #141414);
-  color: var(--paper, #e8e0c0);
-  font-weight: 700;
-  text-transform: uppercase;
+  padding: 10px 24px;
+  border: 1px solid var(--black, #000);
+  border-radius: 0;
+  background: var(--black, #000);
+  color: var(--white, #fff);
+  font-weight: 500;
+  line-height: 1.5;
   text-decoration: none;
-  transition: transform 0.16s steps(2, end), background-color 0.16s steps(2, end);
+  transition: opacity 0.2s ease;
+}
+
+.container-paypal small a + a,
+.container-error small a + a {
+  background: var(--white, #fff);
+  color: var(--black, #000);
 }
 
 .container-paypal small a:hover,
 .container-error small a:hover {
-  background: var(--riso-pink, #ff006e);
-  color: var(--ink, #141414);
-  transform: rotate(-3deg);
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .container-paypal figure,
+  .container-error figure,
+  .container-paypal h1,
+  .container-error h1,
+  .container-paypal small,
+  .container-error small {
+    animation: none;
+  }
 }

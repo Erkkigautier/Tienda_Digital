@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Crea tu cuenta UrbanShop o inicia sesión: pedidos, datos, ofertas y favoritos.">
+    <link rel="stylesheet" href="css/animation.css?v=12">
+    <link rel="stylesheet" href="css/normalize.css?v=12">
+    <link rel="stylesheet" href="css/mobile.css?v=12">
+    <link rel="stylesheet" href="css/styles.css?v=12">
+    <link rel="stylesheet" href="css/shop.css?v=12">
+    <title>Mi cuenta — UrbanShop</title>
+    <script src="js/config.js?v=12" defer></script>
+    <script src="js/auth.js?v=12" defer></script>
+    <script src="js/store.js?v=12" defer></script>
+    <script src="js/account.js?v=12" defer></script>
+  </head>
+  <body>
+    <div class="promo-bar"><p>Envío gratis en Lima por compras desde S/ 199 · Cambios hasta 15 días · <a href="ayuda.html#envios">Ver detalles</a></p></div>
+    <p class="demo-note">Tienda demo: los precios son de ejemplo y no se realiza ningún cobro.</p>
+    <header class="site-header">
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-menu"><span class="menu-icon" aria-hidden="true"></span><span class="visually-hidden">Abrir menú</span></button>
+      <a href="index.html" class="logo">UrbanShop</a>
+      <nav id="site-menu" class="site-menu" aria-label="Principal">
+        <div class="menu-head"><span>Menú</span><button type="button" class="menu-close" data-menu-close aria-label="Cerrar menú"></button></div>
+        <ul class="menu-list">
+          <li><a href="catalog.html?tag=Nuevo" class="option">Nuevos</a></li>
+          <li class="has-mega"><a href="catalog.html?genero=Mujer" class="option">Mujer</a><div class="mega"><div class="mega-inner"><div class="mega-col"><span class="mega-title">Destacados</span><ul><li><a href="catalog.html?genero=Mujer&tag=Nuevo">Nuevos ingresos</a></li><li><a href="catalog.html?genero=Mujer&tag=Sale">Sale</a></li><li><a href="catalog.html?genero=Mujer">Todo Mujer</a></li></ul></div><div class="mega-col"><a class="mega-title" href="catalog.html?genero=Mujer&grupo=Zapatillas">Zapatillas</a><ul><li><a href="catalog.html?genero=Mujer&grupo=Zapatillas&categoria=Ca%C3%B1a%20alta">Caña alta</a></li><li><a href="catalog.html?genero=Mujer&grupo=Zapatillas&categoria=Ca%C3%B1a%20baja">Caña baja</a></li><li><a href="catalog.html?genero=Mujer&grupo=Zapatillas&categoria=Plataformas">Plataformas</a></li></ul></div><div class="mega-col"><a class="mega-title" href="catalog.html?genero=Mujer&grupo=Ropa">Ropa</a><ul><li><a href="catalog.html?genero=Mujer&grupo=Ropa&categoria=Polos">Polos</a></li><li><a href="catalog.html?genero=Mujer&grupo=Ropa&categoria=Poleras">Poleras</a></li><li><a href="catalog.html?genero=Mujer&grupo=Ropa&categoria=Casacas">Casacas</a></li><li><a href="catalog.html?genero=Mujer&grupo=Ropa&categoria=Pantalones">Pantalones</a></li><li><a href="catalog.html?genero=Mujer&grupo=Ropa&categoria=Buzos">Buzos</a></li></ul></div><div class="mega-col"><a class="mega-title" href="catalog.html?genero=Mujer&grupo=Accesorios">Accesorios</a><ul><li><a href="catalog.html?genero=Mujer&grupo=Accesorios&categoria=Mochilas%20y%20bolsos">Mochilas y bolsos</a></li><li><a href="catalog.html?genero=Mujer&grupo=Accesorios&categoria=Gorros">Gorros</a></li><li><a href="catalog.html?genero=Mujer&grupo=Accesorios&categoria=Medias">Medias</a></li></ul></div></div></div></li>
+          <li class="has-mega"><a href="catalog.html?genero=Hombre" class="option">Hombre</a><div class="mega"><div class="mega-inner"><div class="mega-col"><span class="mega-title">Destacados</span><ul><li><a href="catalog.html?genero=Hombre&tag=Nuevo">Nuevos ingresos</a></li><li><a href="catalog.html?genero=Hombre&tag=Sale">Sale</a></li><li><a href="catalog.html?genero=Hombre">Todo Hombre</a></li></ul></div><div class="mega-col"><a class="mega-title" href="catalog.html?genero=Hombre&grupo=Zapatillas">Zapatillas</a><ul><li><a href="catalog.html?genero=Hombre&grupo=Zapatillas&categoria=Ca%C3%B1a%20alta">Caña alta</a></li><li><a href="catalog.html?genero=Hombre&grupo=Zapatillas&categoria=Ca%C3%B1a%20baja">Caña baja</a></li></ul></div><div class="mega-col"><a class="mega-title" href="catalog.html?genero=Hombre&grupo=Ropa">Ropa</a><ul><li><a href="catalog.html?genero=Hombre&grupo=Ropa&categoria=Polos">Polos</a></li><li><a href="catalog.html?genero=Hombre&grupo=Ropa&categoria=Poleras">Poleras</a></li><li><a href="catalog.html?genero=Hombre&grupo=Ropa&categoria=Casacas">Casacas</a></li><li><a href="catalog.html?genero=Hombre&grupo=Ropa&categoria=Pantalones">Pantalones</a></li></ul></div><div class="mega-col"><a class="mega-title" href="catalog.html?genero=Hombre&grupo=Accesorios">Accesorios</a><ul><li><a href="catalog.html?genero=Hombre&grupo=Accesorios&categoria=Mochilas%20y%20bolsos">Mochilas y bolsos</a></li><li><a href="catalog.html?genero=Hombre&grupo=Accesorios&categoria=Gorros">Gorros</a></li><li><a href="catalog.html?genero=Hombre&grupo=Accesorios&categoria=Medias">Medias</a></li></ul></div></div></div></li>
+          <li class="has-mega"><a href="catalog.html?genero=Ni%C3%B1os" class="option">Niños</a><div class="mega"><div class="mega-inner"><div class="mega-col"><span class="mega-title">Destacados</span><ul><li><a href="catalog.html?genero=Ni%C3%B1os&tag=Nuevo">Nuevos ingresos</a></li><li><a href="catalog.html?genero=Ni%C3%B1os&tag=Sale">Sale</a></li><li><a href="catalog.html?genero=Ni%C3%B1os">Todo Niños</a></li></ul></div><div class="mega-col"><a class="mega-title" href="catalog.html?genero=Ni%C3%B1os&grupo=Zapatillas">Zapatillas</a><ul><li><a href="catalog.html?genero=Ni%C3%B1os&grupo=Zapatillas&categoria=Ca%C3%B1a%20alta">Caña alta</a></li></ul></div><div class="mega-col"><a class="mega-title" href="catalog.html?genero=Ni%C3%B1os&grupo=Accesorios">Accesorios</a><ul><li><a href="catalog.html?genero=Ni%C3%B1os&grupo=Accesorios&categoria=Mochilas%20y%20bolsos">Mochilas y bolsos</a></li><li><a href="catalog.html?genero=Ni%C3%B1os&grupo=Accesorios&categoria=Gorros">Gorros</a></li><li><a href="catalog.html?genero=Ni%C3%B1os&grupo=Accesorios&categoria=Medias">Medias</a></li></ul></div></div></div></li>
+          <li><a href="catalog.html?grupo=Zapatillas" class="option">Zapatillas</a></li>
+          <li><a href="catalog.html?grupo=Accesorios" class="option">Accesorios</a></li>
+          <li><a href="catalog.html?tag=Sale" class="option">Sale</a></li>
+        </ul>
+        <ul class="menu-extra">
+          <li><a href="cuenta.html">Mi cuenta</a></li>
+          <li><a href="ayuda.html#contacto">Contáctanos</a></li>
+          <li><a href="ayuda.html#envios">Envíos y entregas</a></li>
+          <li><a href="ayuda.html#cambios">Cambios y devoluciones</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="cuenta.html" class="icon-link icon-user" data-account-link aria-label="Iniciar sesión o registrarse"></a>
+        <a href="ayuda.html" class="icon-link icon-help" aria-label="Ayuda"></a>
+        <a href="venta.html" class="icon-link icon-bag" aria-label="Carrito"><span class="cart-badge" data-cart-count>0</span></a>
+      </div>
+    </header>
+    <div class="menu-backdrop" data-menu-close></div>
+    <main class="account-page">
+      <nav class="breadcrumb" aria-label="Ruta"><a href="index.html">Inicio</a> <span aria-hidden="true">/</span> <span>Mi cuenta</span></nav>
+      <p id="account-notice" class="account-notice" role="status" aria-live="polite" hidden></p>
+
+      <!-- Cuentas aún no activadas (falta configurar Supabase en js/config.js) -->
+      <section id="setup-view" class="account-setup" hidden>
+        <h1 class="account-title">Mi cuenta</h1>
+        <p>Las cuentas de cliente todavía no están activadas en esta tienda.</p>
+        <p class="hint">Para la persona que administra la tienda: completa <code>js/config.js</code> siguiendo <code>SUPABASE-SETUP.md</code>.</p>
+        <a class="button" href="catalog.html">Seguir comprando</a>
+      </section>
+
+      <!-- Sin sesión: iniciar sesión / crear cuenta -->
+      <section id="auth-view" class="auth-layout" hidden>
+        <div class="auth-pitch">
+          <p class="eyebrow">UrbanShop Members</p>
+          <h1 class="account-title">Únete y compra mejor</h1>
+          <ul class="perk-list">
+            <li><strong>15% en tu compra</strong> con el cupón de miembro MIEMBRO15.</li>
+            <li><strong>Ofertas y lanzamientos</strong> antes que nadie, si aceptas recibirlos.</li>
+            <li><strong>Tus pedidos</strong> en un solo lugar.</li>
+            <li><strong>Pago más rápido:</strong> tus datos y dirección se completan solos.</li>
+            <li><strong>Favoritos</strong> guardados en tu cuenta.</li>
+          </ul>
+        </div>
+
+        <div class="auth-card">
+          <div class="auth-tabs" role="tablist">
+            <button type="button" role="tab" id="tab-login" aria-selected="true" aria-controls="panel-login">Iniciar sesión</button>
+            <button type="button" role="tab" id="tab-register" aria-selected="false" aria-controls="panel-register">Crear cuenta</button>
+          </div>
+
+          <div class="social-auth" id="social-auth">
+            <button type="button" class="social-btn" data-provider="google"><span class="social-icon icon-google" aria-hidden="true"></span>Continuar con Google</button>
+            <button type="button" class="social-btn" data-provider="facebook"><span class="social-icon icon-fb" aria-hidden="true"></span>Continuar con Facebook</button>
+          </div>
+          <p class="auth-divider"><span>o con tu correo</span></p>
+
+          <!-- Iniciar sesión -->
+          <form id="panel-login" class="auth-form" role="tabpanel" aria-labelledby="tab-login" novalidate>
+            <label for="login-email">Correo electrónico</label>
+            <input type="email" id="login-email" autocomplete="email" spellcheck="false" required>
+            <label for="login-pass">Contraseña</label>
+            <div class="pass-wrap">
+              <input type="password" id="login-pass" autocomplete="current-password" required>
+              <button type="button" class="pass-toggle" aria-label="Mostrar contraseña" aria-pressed="false">Ver</button>
+            </div>
+            <button type="button" class="link-button forgot" id="show-recover">¿Olvidaste tu contraseña?</button>
+            <p class="form-error" role="alert"></p>
+            <button type="submit" class="button auth-submit">Iniciar sesión</button>
+          </form>
+
+          <!-- Crear cuenta -->
+          <form id="panel-register" class="auth-form" role="tabpanel" aria-labelledby="tab-register" novalidate hidden>
+            <div class="field-pair">
+              <div>
+                <label for="reg-first">Nombres</label>
+                <input type="text" id="reg-first" autocomplete="given-name" required>
+              </div>
+              <div>
+                <label for="reg-last">Apellidos</label>
+                <input type="text" id="reg-last" autocomplete="family-name" required>
+              </div>
+            </div>
+            <label for="reg-email">Correo electrónico</label>
+            <input type="email" id="reg-email" autocomplete="email" spellcheck="false" required>
+            <label for="reg-pass">Contraseña</label>
+            <div class="pass-wrap">
+              <input type="password" id="reg-pass" autocomplete="new-password" minlength="8" required aria-describedby="pass-help">
+              <button type="button" class="pass-toggle" aria-label="Mostrar contraseña" aria-pressed="false">Ver</button>
+            </div>
+            <p id="pass-help" class="hint">Mínimo 8 caracteres, con letras y números.</p>
+            <div class="pass-meter" aria-hidden="true"><span id="pass-bar"></span></div>
+            <label class="check"><input type="checkbox" id="reg-offers"> Quiero recibir ofertas, promociones y lanzamientos por correo.</label>
+            <label class="check"><input type="checkbox" id="reg-terms" required> Acepto los <a href="ayuda.html#faq">términos</a> y el tratamiento de mis datos para gestionar mi cuenta.</label>
+            <p class="form-error" role="alert"></p>
+            <button type="submit" class="button auth-submit">Crear cuenta</button>
+          </form>
+
+          <!-- Recuperar contraseña -->
+          <form id="panel-recover" class="auth-form" novalidate hidden>
+            <h2 class="auth-sub">Recupera tu contraseña</h2>
+            <p class="hint">Te enviaremos un enlace a tu correo para crear una nueva.</p>
+            <label for="rec-email">Correo electrónico</label>
+            <input type="email" id="rec-email" autocomplete="email" spellcheck="false" required>
+            <p class="form-error" role="alert"></p>
+            <button type="submit" class="button auth-submit">Enviar enlace</button>
+            <button type="button" class="link-button back-login">Volver a iniciar sesión</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Nueva contraseña (al volver del enlace del correo) -->
+      <section id="reset-view" class="auth-layout auth-single" hidden>
+        <form id="panel-reset" class="auth-card auth-form" novalidate>
+          <h1 class="account-title">Nueva contraseña</h1>
+          <label for="new-pass">Contraseña nueva</label>
+          <input type="password" id="new-pass" autocomplete="new-password" minlength="8" required>
+          <p class="form-error" role="alert"></p>
+          <button type="submit" class="button auth-submit">Guardar contraseña</button>
+        </form>
+      </section>
+
+      <!-- Con sesión: perfil del cliente -->
+      <section id="profile-view" class="profile-layout" hidden>
+        <aside class="profile-side">
+          <div class="profile-hello">
+            <span class="avatar" id="avatar" aria-hidden="true"></span>
+            <div>
+              <p class="hint">Hola,</p>
+              <p class="profile-name" id="profile-name"></p>
+            </div>
+          </div>
+          <nav class="profile-nav" aria-label="Mi cuenta">
+            <a href="#pedidos" data-tab="pedidos">Mis pedidos</a>
+            <a href="#datos" data-tab="datos">Mis datos</a>
+            <a href="#beneficios" data-tab="beneficios">Ofertas y beneficios</a>
+            <a href="#favoritos" data-tab="favoritos">Favoritos</a>
+            <a href="#seguridad" data-tab="seguridad">Seguridad</a>
+          </nav>
+          <button type="button" class="button-outline logout" id="logout">Cerrar sesión</button>
+        </aside>
+
+        <div class="profile-main">
+          <section data-panel="pedidos" class="profile-panel">
+            <h2>Mis pedidos</h2>
+            <div id="orders-list" class="orders-list"><p class="hint">Cargando pedidos…</p></div>
+          </section>
+
+          <section data-panel="datos" class="profile-panel" hidden>
+            <h2>Mis datos</h2>
+            <form id="profile-form" class="profile-form" novalidate>
+              <div class="field-pair">
+                <div><label for="pf-first">Nombres</label><input type="text" id="pf-first" class="data" autocomplete="given-name" required></div>
+                <div><label for="pf-last">Apellidos</label><input type="text" id="pf-last" class="data" autocomplete="family-name"></div>
+              </div>
+              <div class="field-pair">
+                <div><label for="pf-email">Correo</label><input type="email" id="pf-email" class="data" disabled></div>
+                <div><label for="pf-phone">Celular</label><input type="tel" id="pf-phone" class="data" autocomplete="tel" placeholder="9XX XXX XXX"></div>
+              </div>
+              <label for="pf-birthday">Fecha de nacimiento <span class="optional">(opcional)</span></label>
+              <input type="date" id="pf-birthday" class="data">
+              <h3 class="form-sub">Dirección de envío</h3>
+              <label for="pf-region">Departamento</label>
+              <select id="pf-region" class="data"></select>
+              <div class="field-pair">
+                <div><label for="pf-district">Distrito</label><input type="text" id="pf-district" class="data" autocomplete="address-level3"></div>
+                <div><label for="pf-address">Dirección</label><input type="text" id="pf-address" class="data" autocomplete="street-address"></div>
+              </div>
+              <label for="pf-ref">Referencia <span class="optional">(opcional)</span></label>
+              <input type="text" id="pf-ref" class="data">
+              <p class="form-status" role="status" aria-live="polite"></p>
+              <button type="submit" class="button">Guardar cambios</button>
+            </form>
+          </section>
+
+          <section data-panel="beneficios" class="profile-panel" hidden>
+            <h2>Ofertas y beneficios</h2>
+            <div class="coupon-card">
+              <p class="eyebrow">Cupón de miembro</p>
+              <p class="coupon-code">MIEMBRO15</p>
+              <p>15% de descuento en tu compra. Úsalo en el pago con tu sesión iniciada.</p>
+              <button type="button" class="button-outline" id="copy-coupon">Copiar cupón</button>
+            </div>
+            <form id="prefs-form" class="profile-form">
+              <h3 class="form-sub">¿Cómo quieres enterarte de las ofertas?</h3>
+              <label class="check"><input type="checkbox" id="pf-offers"> Correos con ofertas, promociones y lanzamientos</label>
+              <label class="check"><input type="checkbox" id="pf-sms"> Avisos por WhatsApp o SMS</label>
+              <p class="form-status" role="status" aria-live="polite"></p>
+              <button type="submit" class="button">Guardar preferencias</button>
+            </form>
+          </section>
+
+          <section data-panel="favoritos" class="profile-panel" hidden>
+            <h2>Favoritos</h2>
+            <div id="favs-grid" class="product-grid"></div>
+            <p id="favs-empty" class="hint" hidden>Aún no tienes favoritos. Toca el corazón de un producto para guardarlo.</p>
+          </section>
+
+          <section data-panel="seguridad" class="profile-panel" hidden>
+            <h2>Seguridad</h2>
+            <form id="password-form" class="profile-form" novalidate>
+              <label for="sec-pass">Nueva contraseña</label>
+              <input type="password" id="sec-pass" class="data" autocomplete="new-password" minlength="8" required>
+              <p class="hint">Si entraste con Google o Facebook, esto te permite entrar también con tu correo.</p>
+              <p class="form-status" role="status" aria-live="polite"></p>
+              <button type="submit" class="button">Cambiar contraseña</button>
+            </form>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <section class="footer-col">
+          <h2>Obtener ayuda</h2>
+          <ul>
+            <li><a href="ayuda.html#contacto">Contáctanos</a></li>
+            <li><a href="ayuda.html#envios">Envíos y entregas</a></li>
+            <li><a href="ayuda.html#cambios">Cambios y devoluciones</a></li>
+            <li><a href="ayuda.html#pagos">Medios de pago</a></li>
+            <li><a href="ayuda.html#faq">Preguntas frecuentes</a></li>
+          </ul>
+        </section>
+        <section class="footer-col">
+          <h2>Comprar</h2>
+          <ul>
+            <li><a href="catalog.html?genero=Mujer">Mujer</a></li>
+            <li><a href="catalog.html?genero=Hombre">Hombre</a></li>
+            <li><a href="catalog.html?genero=Ni%C3%B1os">Niños</a></li>
+            <li><a href="catalog.html?grupo=Zapatillas">Zapatillas</a></li>
+            <li><a href="catalog.html?tag=Sale">Sale</a></li>
+          </ul>
+        </section>
+        <section class="footer-col">
+          <h2>UrbanShop</h2>
+          <ul>
+            <li><a href="index.html#nosotros">Nosotros</a></li>
+            <li><a href="ayuda.html#faq">Sobre esta tienda demo</a></li>
+          </ul>
+        </section>
+        <section class="footer-col footer-contact">
+          <h2>Contáctanos</h2>
+          <p><a href="mailto:info.urbanshop@urbanshop.com.pe">info.urbanshop@urbanshop.com.pe</a></p>
+          <p>Lima, Perú</p>
+          <div class="social">
+            <a href="https://www.facebook.com/erkkigautier" class="social-facebook" aria-label="Facebook"></a>
+            <a href="https://www.instagram.com/erkkigautier/" class="social-instagram" aria-label="Instagram"></a>
+            <a href="mailto:info.urbanshop@urbanshop.com.pe" class="social-gmail" aria-label="Email"></a>
+          </div>
+        </section>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 UrbanShop · Tienda demo, sin cobros reales · Lima, Perú</p>
+        <p>Fotos: <a href="https://unsplash.com">Unsplash</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

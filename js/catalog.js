@@ -1,90 +1,163 @@
 /*
  * catalog.js — UrbanShop
- * Pinta el catálogo desde store.js, filtra por categoría y agrega al carrito.
+ * Pinta el catálogo desde store.js y lo filtra como una tienda real:
+ * público (Mujer / Hombre / Niños), tipo (Zapatillas / Ropa / Accesorios),
+ * categoría (Caña alta, Polos, Mochilas…), Nuevo / Sale y orden por precio.
+ * Los filtros viven en la URL (?genero=Mujer&grupo=Zapatillas&categoria=Caña%20alta&tag=Sale&orden=precio-asc):
+ * se pueden compartir y el menú enlaza directo a ellos.
  */
 
 (function () {
   "use strict";
 
   var shop = window.UrbanShop;
+  var el = shop.el;
   var grid = document.getElementById("product-grid");
-  var filters = document.getElementById("category-filters");
-  var status = document.getElementById("cart-status");
+  var filtersBox = document.getElementById("catalog-filters");
+  var title = document.getElementById("catalog-title");
+  var countEl = document.getElementById("catalog-count");
+  var sortSelect = document.getElementById("catalog-sort");
+  var emptyEl = document.getElementById("catalog-empty");
 
-  function el(tag, attrs, text) {
-    var node = document.createElement(tag);
-    for (var key in attrs) node.setAttribute(key, attrs[key]);
-    if (text !== undefined) node.textContent = text;
-    return node;
+  var GENDERS = ["Mujer", "Hombre", "Niños"];
+  var GROUPS = ["Zapatillas", "Ropa", "Accesorios"];
+  var TAGS = ["Nuevo", "Sale"];
+
+  var state = { genero: "", grupo: "", categoria: "", tag: "", orden: "" };
+
+  function readUrl() {
+    var params = new URLSearchParams(window.location.search);
+    Object.keys(state).forEach(function (k) { state[k] = params.get(k) || ""; });
+    // enlaces viejos: ?categoria=Casacas sin grupo
+    if (state.categoria && !state.grupo) {
+      var p = shop.PRODUCTS.filter(function (x) { return x.category === state.categoria; })[0];
+      if (p) state.grupo = p.group;
+    }
   }
 
-  function renderCard(p) {
-    var card = el("article", { "class": "box-1", "data-category": p.category });
+  function writeUrl() {
+    var params = new URLSearchParams();
+    Object.keys(state).forEach(function (k) { if (state[k]) params.set(k, state[k]); });
+    var url = "catalog.html" + (params.toString() ? "?" + params.toString() : "");
+    try { history.replaceState(null, "", url); } catch (e) { /* file:// en algunos navegadores */ }
+  }
 
-    var figure = el("figure");
-    figure.appendChild(el("img", { loading: "lazy", src: p.img, alt: p.alt, width: "750", height: "1000" }));
-    card.appendChild(figure);
+  function matches(p) {
+    if (state.genero && p.gender.indexOf(state.genero) === -1) return false;
+    if (state.grupo && p.group !== state.grupo) return false;
+    if (state.categoria && p.category !== state.categoria) return false;
+    if (state.tag && p.tag !== state.tag) return false;
+    return true;
+  }
 
-    card.appendChild(el("h3", {}, p.name));
-    var price = el("p");
-    price.appendChild(el("small", {}, shop.money(p.price)));
-    card.appendChild(price);
-
-    var form = el("form", { "class": "add-form" });
-    var selectId = "talla-" + p.id;
-    form.appendChild(el("label", { "for": selectId }, "Talla"));
-    var select = el("select", { id: selectId, name: "size", required: "" });
-    p.sizes.forEach(function (s) { select.appendChild(el("option", { value: s }, s)); });
-    form.appendChild(select);
-    form.appendChild(el("button", { type: "submit", "class": "add-to-cart" }, "Agregar al carrito"));
-
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      shop.addToCart(p.id, select.value, 1);
-      status.textContent = "";
-      status.appendChild(document.createTextNode("Agregado: " + p.name + " (talla " + select.value + "). "));
-      status.appendChild(el("a", { href: "venta.html" }, "Ir a pagar"));
+  function categoriesOf(group) {
+    var list = [];
+    shop.PRODUCTS.forEach(function (p) {
+      if (p.group === group && list.indexOf(p.category) === -1) list.push(p.category);
     });
+    return list;
+  }
 
-    card.appendChild(form);
-    return card;
+  // ---------- Panel de filtros ----------
+  function pill(label, pressed, onClick) {
+    var b = el("button", { type: "button", "class": "filter-pill", "aria-pressed": String(pressed) }, label);
+    b.addEventListener("click", onClick);
+    return b;
   }
 
   function renderFilters() {
-    var categories = ["Todo"];
-    shop.PRODUCTS.forEach(function (p) {
-      if (categories.indexOf(p.category) === -1) categories.push(p.category);
-    });
+    filtersBox.textContent = "";
 
-    categories.forEach(function (c, i) {
+    var g = el("div", { "class": "filter-group" });
+    g.appendChild(el("h2", { "class": "filter-title" }, "Para"));
+    var gl = el("div", { "class": "filter-pills" });
+    gl.appendChild(pill("Todos", !state.genero, function () { set({ genero: "" }); }));
+    GENDERS.forEach(function (x) {
+      gl.appendChild(pill(x, state.genero === x, function () { set({ genero: x }); }));
+    });
+    g.appendChild(gl);
+    filtersBox.appendChild(g);
+
+    var t = el("div", { "class": "filter-group" });
+    t.appendChild(el("h2", { "class": "filter-title" }, "Tipo"));
+    var tl = el("ul", { "class": "filter-tree" });
+    var all = el("li");
+    all.appendChild(link("Ver todo", !state.grupo, function () { set({ grupo: "", categoria: "" }); }, "is-group"));
+    tl.appendChild(all);
+    GROUPS.forEach(function (grp) {
       var li = el("li");
-      var btn = el("button", { type: "button", "aria-pressed": i === 0 ? "true" : "false", "data-filter": c }, c);
-      btn.addEventListener("click", function () { applyFilter(c); });
-      li.appendChild(btn);
-      filters.appendChild(li);
+      li.appendChild(link(grp, state.grupo === grp && !state.categoria,
+        function () { set({ grupo: grp, categoria: "" }); }, "is-group"));
+      var sub = el("ul");
+      categoriesOf(grp).forEach(function (cat) {
+        var sli = el("li");
+        sli.appendChild(link(cat, state.categoria === cat, function () { set({ grupo: grp, categoria: cat }); }));
+        sub.appendChild(sli);
+      });
+      li.appendChild(sub);
+      tl.appendChild(li);
     });
+    t.appendChild(tl);
+    filtersBox.appendChild(t);
+
+    var d = el("div", { "class": "filter-group" });
+    d.appendChild(el("h2", { "class": "filter-title" }, "Destacados"));
+    var dl = el("div", { "class": "filter-pills" });
+    TAGS.forEach(function (x) {
+      dl.appendChild(pill(x, state.tag === x, function () { set({ tag: state.tag === x ? "" : x }); }));
+    });
+    d.appendChild(dl);
+    filtersBox.appendChild(d);
   }
 
-  // El filtro activo vive en la URL (?categoria=Casacas): se puede compartir y el botón Atrás funciona.
-  function applyFilter(category, fromUrl) {
-    if (!fromUrl && window.history && history.replaceState) {
-      var url = category === "Todo" ? "catalog.html" : "catalog.html?categoria=" + encodeURIComponent(category);
-      try { history.replaceState(null, "", url); } catch (e) { /* file:// en algunos navegadores */ }
-    }
-    var buttons = filters.querySelectorAll("button");
-    for (var i = 0; i < buttons.length; i++) {
-      buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-filter") === category ? "true" : "false");
-    }
-    var cards = grid.querySelectorAll(".box-1");
-    for (var j = 0; j < cards.length; j++) {
-      cards[j].hidden = category !== "Todo" && cards[j].getAttribute("data-category") !== category;
-    }
+  function link(label, current, onClick, extra) {
+    var b = el("button", { type: "button", "class": "filter-link" + (extra ? " " + extra : ""), "aria-pressed": String(current) }, label);
+    b.addEventListener("click", onClick);
+    return b;
   }
 
-  shop.PRODUCTS.forEach(function (p) { grid.appendChild(renderCard(p)); });
+  // ---------- Grilla ----------
+  var cards = {};
+  shop.PRODUCTS.forEach(function (p) {
+    cards[p.id] = shop.productCard(p, function (prod, size) {
+      shop.toast("Agregado: " + prod.name + " (talla " + size + ").", "Ver carrito", "venta.html");
+    });
+  });
+
+  function renderGrid() {
+    var list = shop.PRODUCTS.filter(matches);
+    if (state.orden === "precio-asc") list.sort(function (a, b) { return a.price - b.price; });
+    if (state.orden === "precio-desc") list.sort(function (a, b) { return b.price - a.price; });
+    if (state.orden === "nuevos") list.sort(function (a, b) { return (b.tag === "Nuevo") - (a.tag === "Nuevo"); });
+    // los agotados siempre van al final
+    list = list.filter(function (p) { return shop.isAvailable(p); })
+      .concat(list.filter(function (p) { return !shop.isAvailable(p); }));
+    grid.textContent = "";
+    list.forEach(function (p) { grid.appendChild(cards[p.id]); });
+    emptyEl.hidden = list.length > 0;
+
+    var parts = [state.categoria || state.grupo || (state.tag === "Sale" ? "Sale" : state.tag === "Nuevo" ? "Nuevos ingresos" : "Todo")];
+    if (state.genero) parts.push(state.genero);
+    title.textContent = parts.join(" ");
+    countEl.textContent = list.length + (list.length === 1 ? " producto" : " productos");
+    document.title = title.textContent + " — UrbanShop";
+  }
+
+  function set(changes) {
+    for (var k in changes) state[k] = changes[k];
+    writeUrl();
+    renderFilters();
+    renderGrid();
+  }
+
+  sortSelect.addEventListener("change", function () { set({ orden: sortSelect.value }); });
+
+  // en celular los filtros empiezan cerrados para que se vean primero los productos
+  var wrap = document.querySelector(".catalog-filters-wrap");
+  if (wrap && window.matchMedia("(max-width: 1023px)").matches) wrap.open = false;
+
+  readUrl();
+  sortSelect.value = state.orden;
   renderFilters();
-
-  var requested = new URLSearchParams(window.location.search).get("categoria");
-  var known = shop.PRODUCTS.some(function (p) { return p.category === requested; });
-  if (known) applyFilter(requested, true);
+  renderGrid();
 })();

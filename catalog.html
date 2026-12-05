@@ -3,84 +3,120 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/grid.css">
-    <link rel="stylesheet" href="css/animation.css">
-    <link rel="stylesheet" href="css/normalize.css">
-    <link rel="stylesheet" href="css/mobile.css">
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/shop.css">
+    <meta name="description" content="Catálogo UrbanShop: zapatillas de lona, ropa y accesorios para mujer, hombre y niños. Tienda demo.">
+    <link rel="stylesheet" href="css/animation.css?v=12">
+    <link rel="stylesheet" href="css/normalize.css?v=12">
+    <link rel="stylesheet" href="css/mobile.css?v=12">
+    <link rel="stylesheet" href="css/styles.css?v=12">
+    <link rel="stylesheet" href="css/shop.css?v=12">
     <title>Catálogo — UrbanShop</title>
-    <script src="js/store.js" defer></script>
-    <script src="js/catalog.js" defer></script>
+    <script src="js/config.js?v=12" defer></script>
+    <script src="js/auth.js?v=12" defer></script>
+    <script src="js/store.js?v=12" defer></script>
+    <script src="js/catalog.js?v=12" defer></script>
   </head>
   <body>
+    <div class="promo-bar"><p>Envío gratis en Lima por compras desde S/ 199 · Cambios hasta 15 días · <a href="ayuda.html#envios">Ver detalles</a></p></div>
     <p class="demo-note">Tienda demo: los precios son de ejemplo y no se realiza ningún cobro.</p>
-    <!--Aqui va el navbar-->
-    <nav class="fadeInDown">
+    <header class="site-header">
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-menu"><span class="menu-icon" aria-hidden="true"></span><span class="visually-hidden">Abrir menú</span></button>
       <a href="index.html" class="logo">UrbanShop</a>
-        <ul>
-          <li><a href="index.html" class="option">Inicio</a></li>
-          <li><a href="index.html#nosotros" class="option">Nosotros</a></li>
-          <li><a href="catalog.html" class="option" aria-current="page">Catálogo</a></li>
-          <li><a href="venta.html" class="option">Carrito (<span data-cart-count>0</span>)</a></li>
-          <li><a href="index.html#contacto" class="option">Contacto</a></li>
+      <nav id="site-menu" class="site-menu" aria-label="Principal">
+        <div class="menu-head"><span>Menú</span><button type="button" class="menu-close" data-menu-close aria-label="Cerrar menú"></button></div>
+        <ul class="menu-list">
+          <li><a href="catalog.html?tag=Nuevo" class="option">Nuevos</a></li>
+          <li class="has-mega"><a href="catalog.html?genero=Mujer" class="option">Mujer</a><div class="mega"><div class="mega-inner"><div class="mega-col"><span class="mega-title">Destacados</span><ul><li><a href="catalog.html?genero=Mujer&tag=Nuevo">Nuevos ingresos</a></li><li><a href="catalog.html?genero=Mujer&tag=Sale">Sale</a></li><li><a href="catalog.html?genero=Mujer">Todo Mujer</a></li></ul></div><div class="mega-col"><a class="mega-title" href="catalog.html?genero=Mujer&grupo=Zapatillas">Zapatillas</a><ul><li><a href="catalog.html?genero=Mujer&grupo=Zapatillas&categoria=Ca%C3%B1a%20alta">Caña alta</a></li><li><a href="catalog.html?genero=Mujer&grupo=Zapatillas&categoria=Ca%C3%B1a%20baja">Caña baja</a></li><li><a href="catalog.html?genero=Mujer&grupo=Zapatillas&categoria=Plataformas">Plataformas</a></li></ul></div><div class="mega-col"><a class="mega-title" href="catalog.html?genero=Mujer&grupo=Ropa">Ropa</a><ul><li><a href="catalog.html?genero=Mujer&grupo=Ropa&categoria=Polos">Polos</a></li><li><a href="catalog.html?genero=Mujer&grupo=Ropa&categoria=Poleras">Poleras</a></li><li><a href="catalog.html?genero=Mujer&grupo=Ropa&categoria=Casacas">Casacas</a></li><li><a href="catalog.html?genero=Mujer&grupo=Ropa&categoria=Pantalones">Pantalones</a></li><li><a href="catalog.html?genero=Mujer&grupo=Ropa&categoria=Buzos">Buzos</a></li></ul></div><div class="mega-col"><a class="mega-title" href="catalog.html?genero=Mujer&grupo=Accesorios">Accesorios</a><ul><li><a href="catalog.html?genero=Mujer&grupo=Accesorios&categoria=Mochilas%20y%20bolsos">Mochilas y bolsos</a></li><li><a href="catalog.html?genero=Mujer&grupo=Accesorios&categoria=Gorros">Gorros</a></li><li><a href="catalog.html?genero=Mujer&grupo=Accesorios&categoria=Medias">Medias</a></li></ul></div></div></div></li>
+          <li class="has-mega"><a href="catalog.html?genero=Hombre" class="option">Hombre</a><div class="mega"><div class="mega-inner"><div class="mega-col"><span class="mega-title">Destacados</span><ul><li><a href="catalog.html?genero=Hombre&tag=Nuevo">Nuevos ingresos</a></li><li><a href="catalog.html?genero=Hombre&tag=Sale">Sale</a></li><li><a href="catalog.html?genero=Hombre">Todo Hombre</a></li></ul></div><div class="mega-col"><a class="mega-title" href="catalog.html?genero=Hombre&grupo=Zapatillas">Zapatillas</a><ul><li><a href="catalog.html?genero=Hombre&grupo=Zapatillas&categoria=Ca%C3%B1a%20alta">Caña alta</a></li><li><a href="catalog.html?genero=Hombre&grupo=Zapatillas&categoria=Ca%C3%B1a%20baja">Caña baja</a></li></ul></div><div class="mega-col"><a class="mega-title" href="catalog.html?genero=Hombre&grupo=Ropa">Ropa</a><ul><li><a href="catalog.html?genero=Hombre&grupo=Ropa&categoria=Polos">Polos</a></li><li><a href="catalog.html?genero=Hombre&grupo=Ropa&categoria=Poleras">Poleras</a></li><li><a href="catalog.html?genero=Hombre&grupo=Ropa&categoria=Casacas">Casacas</a></li><li><a href="catalog.html?genero=Hombre&grupo=Ropa&categoria=Pantalones">Pantalones</a></li></ul></div><div class="mega-col"><a class="mega-title" href="catalog.html?genero=Hombre&grupo=Accesorios">Accesorios</a><ul><li><a href="catalog.html?genero=Hombre&grupo=Accesorios&categoria=Mochilas%20y%20bolsos">Mochilas y bolsos</a></li><li><a href="catalog.html?genero=Hombre&grupo=Accesorios&categoria=Gorros">Gorros</a></li><li><a href="catalog.html?genero=Hombre&grupo=Accesorios&categoria=Medias">Medias</a></li></ul></div></div></div></li>
+          <li class="has-mega"><a href="catalog.html?genero=Ni%C3%B1os" class="option">Niños</a><div class="mega"><div class="mega-inner"><div class="mega-col"><span class="mega-title">Destacados</span><ul><li><a href="catalog.html?genero=Ni%C3%B1os&tag=Nuevo">Nuevos ingresos</a></li><li><a href="catalog.html?genero=Ni%C3%B1os&tag=Sale">Sale</a></li><li><a href="catalog.html?genero=Ni%C3%B1os">Todo Niños</a></li></ul></div><div class="mega-col"><a class="mega-title" href="catalog.html?genero=Ni%C3%B1os&grupo=Zapatillas">Zapatillas</a><ul><li><a href="catalog.html?genero=Ni%C3%B1os&grupo=Zapatillas&categoria=Ca%C3%B1a%20alta">Caña alta</a></li></ul></div><div class="mega-col"><a class="mega-title" href="catalog.html?genero=Ni%C3%B1os&grupo=Accesorios">Accesorios</a><ul><li><a href="catalog.html?genero=Ni%C3%B1os&grupo=Accesorios&categoria=Mochilas%20y%20bolsos">Mochilas y bolsos</a></li><li><a href="catalog.html?genero=Ni%C3%B1os&grupo=Accesorios&categoria=Gorros">Gorros</a></li><li><a href="catalog.html?genero=Ni%C3%B1os&grupo=Accesorios&categoria=Medias">Medias</a></li></ul></div></div></div></li>
+          <li><a href="catalog.html?grupo=Zapatillas" class="option">Zapatillas</a></li>
+          <li><a href="catalog.html?grupo=Accesorios" class="option">Accesorios</a></li>
+          <li><a href="catalog.html?tag=Sale" class="option">Sale</a></li>
         </ul>
-    </nav>
-    <!--Aqui va el banner-->
-    <div class="banner-products">
-      <article class="banner-text">
-        <h1>Catálogo</h1>
-        <p>Casacas, polos, poleras, buzos, joggers y pantalones. Elige tu talla, agrégala al carrito y paga con tarjeta, Yape, Plin o PayPal.</p>
-      </article>
-    </div>
-    <main class="container-products">
-      <div class="products-option">
-        <h2>Categorías</h2>
-        <ul id="category-filters"></ul>
+        <ul class="menu-extra">
+          <li><a href="cuenta.html">Mi cuenta</a></li>
+          <li><a href="ayuda.html#contacto">Contáctanos</a></li>
+          <li><a href="ayuda.html#envios">Envíos y entregas</a></li>
+          <li><a href="ayuda.html#cambios">Cambios y devoluciones</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="cuenta.html" class="icon-link icon-user" data-account-link aria-label="Iniciar sesión o registrarse"></a>
+        <a href="ayuda.html" class="icon-link icon-help" aria-label="Ayuda"></a>
+        <a href="venta.html" class="icon-link icon-bag" aria-label="Carrito"><span class="cart-badge" data-cart-count>0</span></a>
       </div>
-      <div>
-        <p id="cart-status" class="cart-status" role="status" aria-live="polite"></p>
-        <noscript><p class="cart-status">Activa JavaScript para ver el catálogo y comprar.</p></noscript>
-        <div class="products-1" id="product-grid"></div>
+    </header>
+    <div class="menu-backdrop" data-menu-close></div>
+    <main class="catalog-page">
+      <nav class="breadcrumb" aria-label="Ruta"><a href="index.html">Inicio</a> <span aria-hidden="true">/</span> <span>Catálogo</span></nav>
+      <div class="catalog-head">
+        <h1 id="catalog-title">Todo</h1>
+        <p id="catalog-count" class="catalog-count"></p>
       </div>
-    </main>
-    <!--Aqui va el formulario-->
-    <section class="container-contact" id="contacto">
-      <div class="contact-form">
-        <form class="form newsletter-form">
-          <h2>Descuentos y promociones</h2>
-          <p class="form-sub">Déjanos tu correo y te avisamos de cada nuevo drop.</p>
-          <label for="name">Nombres</label>
-          <input type="text" id="name" name="name" autocomplete="given-name" required>
-          <label for="lastname">Apellidos</label>
-          <input type="text" id="lastname" name="lastname" autocomplete="family-name" required>
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" autocomplete="email" spellcheck="false" placeholder="nombre@correo.com" required>
-          <button type="submit">Suscribirme</button>
-          <p class="form-status" role="status" aria-live="polite"></p>
-        </form>
-        <div class="contact-social">
-          <h3>Síguenos</h3>
-          <a href="https://www.facebook.com/erkkigautier" class="social-facebook" aria-label="Facebook"></a>
-          <a href="https://www.instagram.com/erkkigautier/" class="social-instagram" aria-label="Instagram"></a>
-          <a href="mailto:info.urbanshop@urbanshop.com.pe" class="social-gmail" aria-label="Email"></a>
+      <div class="container-products">
+        <details class="catalog-filters-wrap" open>
+          <summary>Filtros</summary>
+          <div id="catalog-filters" class="catalog-filters"></div>
+        </details>
+        <div class="catalog-results">
+          <div class="catalog-toolbar">
+            <label for="catalog-sort">Ordenar por</label>
+            <select id="catalog-sort">
+              <option value="">Destacados</option>
+              <option value="nuevos">Lo más nuevo</option>
+              <option value="precio-asc">Precio: menor a mayor</option>
+              <option value="precio-desc">Precio: mayor a menor</option>
+            </select>
+          </div>
+          <noscript><p class="cart-status">Activa JavaScript para ver el catálogo y comprar.</p></noscript>
+          <div class="product-grid" id="product-grid"></div>
+          <p id="catalog-empty" class="catalog-empty" hidden>No hay productos con estos filtros. <a href="catalog.html">Ver todo el catálogo</a></p>
         </div>
       </div>
-      <div class="contact-link1">
-        <h3>Escríbenos</h3>
-        <ul>
-          <li><a href="mailto:info.urbanshop@urbanshop.com.pe">info.urbanshop@urbanshop.com.pe</a></li>
-          <li><a href="venta.html">Tu carrito</a></li>
-        </ul>
-      </div>
-    </section>
+    </main>
 
-    <!--Aqui va el pie de Pagina-->
-    <footer>
-      <div class="footer">
-        <p>UrbanShop · Lima, Perú</p>
-        <p><a href="catalog.html">Catálogo</a></p>
-        <p><a href="venta.html">Carrito</a></p>
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <section class="footer-col">
+          <h2>Obtener ayuda</h2>
+          <ul>
+            <li><a href="ayuda.html#contacto">Contáctanos</a></li>
+            <li><a href="ayuda.html#envios">Envíos y entregas</a></li>
+            <li><a href="ayuda.html#cambios">Cambios y devoluciones</a></li>
+            <li><a href="ayuda.html#pagos">Medios de pago</a></li>
+            <li><a href="ayuda.html#faq">Preguntas frecuentes</a></li>
+          </ul>
+        </section>
+        <section class="footer-col">
+          <h2>Comprar</h2>
+          <ul>
+            <li><a href="catalog.html?genero=Mujer">Mujer</a></li>
+            <li><a href="catalog.html?genero=Hombre">Hombre</a></li>
+            <li><a href="catalog.html?genero=Ni%C3%B1os">Niños</a></li>
+            <li><a href="catalog.html?grupo=Zapatillas">Zapatillas</a></li>
+            <li><a href="catalog.html?tag=Sale">Sale</a></li>
+          </ul>
+        </section>
+        <section class="footer-col">
+          <h2>UrbanShop</h2>
+          <ul>
+            <li><a href="index.html#nosotros">Nosotros</a></li>
+            <li><a href="ayuda.html#faq">Sobre esta tienda demo</a></li>
+          </ul>
+        </section>
+        <section class="footer-col footer-contact">
+          <h2>Contáctanos</h2>
+          <p><a href="mailto:info.urbanshop@urbanshop.com.pe">info.urbanshop@urbanshop.com.pe</a></p>
+          <p>Lima, Perú</p>
+          <div class="social">
+            <a href="https://www.facebook.com/erkkigautier" class="social-facebook" aria-label="Facebook"></a>
+            <a href="https://www.instagram.com/erkkigautier/" class="social-instagram" aria-label="Instagram"></a>
+            <a href="mailto:info.urbanshop@urbanshop.com.pe" class="social-gmail" aria-label="Email"></a>
+          </div>
+        </section>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 UrbanShop · Tienda demo, sin cobros reales · Lima, Perú</p>
+        <p>Fotos: <a href="https://unsplash.com">Unsplash</a></p>
       </div>
     </footer>
   </body>
